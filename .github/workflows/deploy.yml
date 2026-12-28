@@ -49,6 +49,20 @@ jobs:
           mkdir -p public/evertheme
           cp -R .evertheme-pro/dist/. public/evertheme/
 
+      - uses: actions/checkout@v4
+        with:
+          repository: Seglectic/Tessamorph
+          ref: main
+          path: .tessamorph
+          persist-credentials: false
+
+      - name: Build Tessamorph at /tessamorph/
+        run: |
+          npm ci --prefix .tessamorph
+          npm run build --prefix .tessamorph
+          mkdir -p public/tessamorph
+          cp -R .tessamorph/docs/. public/tessamorph/
+
       - uses: withastro/action@v3
         with:
           node-version: 22

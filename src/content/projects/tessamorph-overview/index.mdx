@@ -1,0 +1,31 @@
+---
+title: Tessamorph
+tagline: From CAD to the camera.
+status: released
+label: Web App
+tags: [web, cad, ar, tool]
+hero:
+  type: video
+  video: ./hero.webm
+  poster: ./poster.jpg
+summary: Drop a STEP or STL file into your browser, scan a QR code, and see the part at full scale on your iPhone.
+live: https://www.seglectic.com/tessamorph/
+repo: https://github.com/Seglectic/Tessamorph
+featured: true
+mainFeature: true
+order: 50
+---
+
+Will that enclosure fit under the monitor? How much desk space will the finished assembly take up? Tessamorph turns a CAD model into a USDZ you can place in the room before you start a print.
+
+## Try it
+
+[Open Tessamorph](https://www.seglectic.com/tessamorph/) and choose the hub flange, a KALLAX shelf layout, or the animated Robot. You can also drop in a STEP, STP or STL file. Check the dimensions before exporting, especially for STL files, which have no built-in units.
+
+On a computer, select **Send to phone** and scan the code with your iPhone camera. Keep the computer tab open until the transfer finishes. On the phone, drag to rotate, pinch to zoom, or tap **View in AR**. You can also save the model or share it in Messages.
+
+## Under the hood
+
+Open CASCADE turns STEP solids into triangles in a browser worker. Three.js handles the preview and USDZ export. The original CAD file stays on the device that opened it.
+
+Pairing uses PeerJS Cloud and Google STUN. The exported model travels directly over WebRTC. If the network blocks a direct connection, download the USDZ and transfer it manually.
