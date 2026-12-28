@@ -72,6 +72,7 @@ if (resolvedHero?.kind === 'video' && !resolvedHero.videoUrl) {
   <section class:list={[
     'hero-image-wrap',
     isCanopticonHero && 'hero-image-wrap--canopticon',
+    project.id === 'tessamorph-overview' && 'hero-image-wrap--robot',
   ]}>
     {resolvedHero.kind === 'image' ? (
       <Image src={resolvedHero.image} alt={`${title} hero`} class="hero-image" />
@@ -429,6 +430,25 @@ if (resolvedHero?.kind === 'video' && !resolvedHero.videoUrl) {
 
     .hero-video {
       animation: none;
+    }
+  }
+
+  .hero-image-wrap--robot .hero-image {
+    position: absolute;
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    height: min(90%, 78vw);
+    left: 69%;
+    transform: translateX(-69%);
+    mask-image: linear-gradient(to bottom, black 79%, transparent 100%);
+  }
+
+  @media (max-aspect-ratio: 6/5) {
+    .hero-image-wrap--robot .hero-image {
+      left: 50%;
+      top: 5%;
+      height: min(70%, 128vw);
     }
   }
 </style>

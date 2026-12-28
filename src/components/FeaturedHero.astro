@@ -24,7 +24,7 @@ const heroVideo = hero.type === 'video'
   : undefined;
 ---
 
-<div class="featured-hero">
+<div class="featured-hero" data-project={project.id}>
   <div class="hero-bg">
     {heroVideo ? (
       <video class="hero-img" src={heroVideo} poster={heroImage.src} autoplay muted loop playsinline preload="metadata" aria-hidden="true" />
@@ -144,6 +144,38 @@ const heroVideo = hero.type === 'video'
 
     .hero-cta {
       margin-top: var(--space-md);
+    }
+  }
+
+  /* Keep both wheels and the camera in frame at ultrawide aspect ratios. */
+  [data-project="tessamorph-overview"] .hero-bg {
+    background: #0e1115;
+    overflow: hidden;
+  }
+
+  [data-project="tessamorph-overview"] .hero-img {
+    position: absolute;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    left: 73%;
+    transform: translateX(-69%);
+    filter: none;
+    mask-image: linear-gradient(to right, transparent, black 22%, black 92%, transparent);
+  }
+
+  [data-project="tessamorph-overview"] .hero-overlay {
+    background: linear-gradient(to right, #0f0f0ff5, #0f0f0fc9 36%, transparent 64%);
+  }
+
+  @media (max-width: 760px) {
+    [data-project="tessamorph-overview"] .hero-img {
+      height: 62%;
+      left: 50%;
+    }
+
+    [data-project="tessamorph-overview"] .hero-overlay {
+      background: linear-gradient(to bottom, transparent 46%, #0f0f0f 63%);
     }
   }
 </style>
